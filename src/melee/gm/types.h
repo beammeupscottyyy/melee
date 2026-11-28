@@ -560,7 +560,7 @@ struct MatchPlayerData {
     u16 kills[GM_MAX_PLAYERS];
     s32 x1C;
     u32 x20;
-    int x24;
+    u32 x24;
     u32 x28;
     int score;
     u32 x30;

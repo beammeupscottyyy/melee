@@ -1301,7 +1301,7 @@ void fn_80179350(HSD_GObj* arg0)
     }
     fn_80179350_update(data, match_end, arg0);
 
-    if ((u32) data->x8 < (u32) -1) {
+    if (data->x8 < U32_MAX) {
         data->x8++;
     }
 }

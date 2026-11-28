@@ -1215,8 +1215,8 @@ s32 fn_80161154(MatchEnd* arg0)
         if (spC[i]) {
             if (idx == 4) {
                 idx = i;
-            } else if ((u32) arg0->player_standings[idx].x24 <
-                       (u32) arg0->player_standings[i].x24)
+            } else if (arg0->player_standings[idx].x24 <
+                       arg0->player_standings[i].x24)
             {
                 idx = i;
             }
@@ -1227,7 +1227,7 @@ s32 fn_80161154(MatchEnd* arg0)
     for (i = 0; i < 4; i++) {
         if (spC[i] && idx != i) {
             player = &arg0->player_standings[i];
-            if ((u32) player->x24 == (u32) best_player->x24) {
+            if (player->x24 == best_player->x24) {
                 cnt += 1;
             } else {
                 spC[i] = 0;
@@ -1440,7 +1440,7 @@ void fn_80162170(MatchEnd* arg0)
                 u32 sum =
                     nt->play_time_by_fighter[gm_CKindToSelKind(p->ckind)] +
                     arg0->frame_count / 60;
-                play_time = (sum > (u32) -1)
+                play_time = (sum > U32_MAX)
                                 ? -1
                                 : nt->play_time_by_fighter[gm_CKindToSelKind(
                                       p->ckind)] +
@@ -1501,12 +1501,12 @@ s32 gm_8016247C(s32 arg0)
 
     session_high_score_ptr = &gmMainLib_8015EDBC()->x14;
 
-    total = ((*high_score_ptr2 + arg0) > (u32) -1) ? (u32) -1
-                                                   : *high_score_ptr2 + arg0;
+    total = ((*high_score_ptr2 + arg0) > U32_MAX) ? U32_MAX
+                                                  : *high_score_ptr2 + arg0;
     *high_score_ptr2 = total;
 
-    session_total = ((*session_high_score_ptr + arg0) > (u32) -1)
-                        ? (u32) -1
+    session_total = ((*session_high_score_ptr + arg0) > U32_MAX)
+                        ? U32_MAX
                         : *session_high_score_ptr + arg0;
     *session_high_score_ptr = session_total;
 
@@ -1644,15 +1644,15 @@ void gm_SetupResultsScreenPlayTime(u32 arg0, u32 arg1)
 
     temp_r3 = gmMainLib_GetVsPlayTime();
     var_r4 = *temp_r3 + arg0;
-    *temp_r3 = (var_r4 > (u32) -1) ? (u32) -1 : var_r4;
+    *temp_r3 = (var_r4 > U32_MAX) ? U32_MAX : var_r4;
 
     temp_r3 = gmMainLib_GetCombinedVSPlayTime();
     var_r4 = (0, *temp_r3 + (arg0 * arg1));
-    *temp_r3 = (var_r4 > (u32) -1) ? (u32) -1 : var_r4;
+    *temp_r3 = (var_r4 > U32_MAX) ? U32_MAX : var_r4;
 
     temp_r3_3 = gmMainLib_8015ED98();
     var_r4 = temp_r3_3->x4 + (arg0 * arg1);
-    temp_r3_3->x4 = (var_r4 > (u32) -1) ? (u32) -1 : var_r4;
+    temp_r3_3->x4 = (var_r4 > U32_MAX) ? U32_MAX : var_r4;
 }
 
 s32 gm_80162968(u32 seconds)
@@ -1693,16 +1693,16 @@ struct gmm_x1868_1A8_t* gm_80162A98(s32 arg0)
     u32 capped_total;
     s32* ko_total = gmMainLib_GetKOTotal();
 
-    *ko_total = (*ko_total + arg0 > -1U) ? -1U : *ko_total + arg0;
+    *ko_total = (*ko_total + arg0 > U32_MAX) ? U32_MAX : *ko_total + arg0;
 
-    capped_total = (arg0 + gmMainLib_8015EDBC()->xC > -1U)
-                       ? -1U
+    capped_total = (arg0 + gmMainLib_8015EDBC()->xC > U32_MAX)
+                       ? U32_MAX
                        : arg0 + gmMainLib_8015EDBC()->xC;
 
     gmMainLib_8015EDBC()->xC = capped_total;
 
-    capped_total = (arg0 + gmMainLib_8015EDC8()->x0 > -1U)
-                       ? -1U
+    capped_total = (arg0 + gmMainLib_8015EDC8()->x0 > U32_MAX)
+                       ? U32_MAX
                        : arg0 + gmMainLib_8015EDC8()->x0;
 
     ko_stats = gmMainLib_8015EDC8();
@@ -1717,7 +1717,7 @@ void gm_RecordSelfDestructs(s32 amount)
 
     ptr = gmMainLib_GetSelfDestructTotal();
     sum = *ptr + amount;
-    *ptr = (sum > (u32) -1) ? (u32) -1 : sum;
+    *ptr = (sum > U32_MAX) ? U32_MAX : sum;
 }
 
 void gm_IncrementPowerCount(void)
@@ -1728,7 +1728,7 @@ void gm_IncrementPowerCount(void)
 
     ptr = gmMainLib_GetPowerCount();
     val = *ptr;
-    result = (val + 1 > (u32) -1) ? (u32) -1 : val + 1;
+    result = (val + 1 > U32_MAX) ? U32_MAX : val + 1;
     *ptr = result;
 }
 
@@ -1739,9 +1739,9 @@ int gm_80162BD8(u8 arg0)
 
 bool fn_80162BFC(s8 ckind, int arg1)
 {
-    int* temp_r3;
+    s32* temp_r3;
 
-    temp_r3 = (int*) gmMainLib_8015D0C0(gm_CKindToSelKind((u8) ckind));
+    temp_r3 = gmMainLib_8015D0C0(gm_CKindToSelKind((u8) ckind));
     if ((u32) *temp_r3 < (u32) arg1) {
         *temp_r3 = arg1;
         return true;
@@ -1757,7 +1757,7 @@ s32 gm_80162C48(void)
 
     var_r29 = 0;
     for (i = 0; i < 0x19; i++) {
-        if ((u32) (var_r29 + *gmMainLib_8015D0C0(i)) > -1U) {
+        if ((u32) (var_r29 + *gmMainLib_8015D0C0(i)) > U32_MAX) {
             var_r0 = -1;
         } else {
             var_r0 = var_r29 + *gmMainLib_8015D0C0(i);
@@ -1832,7 +1832,7 @@ s32 gm_80162E44(void)
         // Could maybe be replaced by
         // MIN((u32) (var_r29 + *gmMainLib_8015D1E8((u8) i)), (u32)-1)?
         // Doing so breaks 100% match tho, so eh
-        if ((u32) (var_r29 + *gmMainLib_8015D1E8((u8) i)) > (u32) -1) {
+        if ((u32) (var_r29 + *gmMainLib_8015D1E8((u8) i)) > U32_MAX) {
             var_r0 = -1;
         } else {
             var_r0 = var_r29 + *gmMainLib_8015D1E8((u8) i);
@@ -1904,7 +1904,7 @@ s32 gm_80163040(void)
 
     var_r29 = 0;
     for (i = 0; i < 0x19; i++) {
-        if ((u32) (var_r29 + *gmMainLib_8015D310((u8) i)) > (u32) -1) {
+        if ((u32) (var_r29 + *gmMainLib_8015D310((u8) i)) > U32_MAX) {
             var_r0 = -1;
         } else {
             var_r0 = var_r29 + *gmMainLib_8015D310((u8) i);
@@ -1965,8 +1965,8 @@ u32 gm_801631F0(void)
     for (; i < 0x19; i++) {
         tmp = sum + *gmMainLib_8015D06C((u8) i);
 
-        if (tmp > (u32) -1) {
-            tmp = (u32) -1;
+        if (tmp > U32_MAX) {
+            tmp = U32_MAX;
         } else {
             tmp = sum + *gmMainLib_8015D06C((u8) i);
         }
@@ -1991,8 +1991,8 @@ bool gm_80163298(s8 c_kind, u16 arg1)
     record = gmMainLib_8015D7EC(index);
     score = arg1;
 
-    if ((u32) gmMainLib_8015EDBC()->x114[index] < (u32) score) {
-        gmMainLib_8015EDBC()->x114[index] = (int) score;
+    if ((u32) gmMainLib_8015EDBC()->x114[index] < score) {
+        gmMainLib_8015EDBC()->x114[index] = score;
     }
 
     if (*record < arg1) {
@@ -2874,8 +2874,8 @@ u32 fn_801656A8(MatchEnd* arg0, u32 arg1)
             s32 cnt_lt = 0;
             for (j = 0; j < 6; j++) {
                 if (arg0->player_standings[j].pkind != 3 &&
-                    (u32) arg0->player_standings[arg1].x24 <
-                        (u32) arg0->player_standings[j].x24)
+                    arg0->player_standings[arg1].x24 <
+                        arg0->player_standings[j].x24)
                 {
                     cnt_lt += 1;
                 }
@@ -3137,7 +3137,7 @@ void gm_80166378(MatchEnd* arg0_raw)
             arg0->player_standings[i].x4 = Player_GetNametagSlotID(i);
             arg0->player_standings[i].x1C = Player_GetCoins(i);
             arg0->player_standings[i].x28 = Player_GetMatchFrameCount(i);
-            if (arg0->player_standings[i].x28 == -1U) {
+            if (arg0->player_standings[i].x28 == U32_MAX) {
                 arg0->player_standings[i].x28 = gm_GetFrameCount();
             }
             arg0->player_standings[i].self_destructs =
